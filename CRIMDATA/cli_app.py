@@ -341,11 +341,48 @@ def main_menu():
         print(f"[WARNING] Database not found at {DB_PATH}. Run sql.py first to create system.db.\n")
 
     while True:
-        print("=== CRIMINAL INVESTIGATION DATABASE CLI ===")
+        print("\n=== CRIMINAL INVESTIGATION DATABASE CLI ===")
         print("1. View Incidents (JOIN Officers, Users, Precincts)")
         print("2. View Suspects Full Dossier (JOIN Biometrics, Incidents, Charges, Warrants)")
         print("3. View Evidence with Incident Details (JOIN Incidents)")
         print("4. Add New Suspect (Create)")
         print("5. Update Suspect Status / Address (Update)")
+        print("6. Delete Suspect")
+        print("7. Log New Incident")
+        print("8. Update Incident Status")
+        print("9. Delete Incident")
+        print("10. Link Suspect to Incident (M:N)")
+        print("11. Add Evidence Item")
+        print("0. Exit")
 
-if __name__ == "__main__": main_menu()
+        choice = input("Enter choice: ").strip()
+
+        if choice == "1":
+            view_incidents_with_officers()
+        elif choice == "2":
+            view_suspects_full_dossier()
+        elif choice == "3":
+            view_evidence_with_incidents()
+        elif choice == "4":
+            create_suspect()
+        elif choice == "5":
+            update_suspect_status()
+        elif choice == "6":
+            delete_suspect()
+        elif choice == "7":
+            create_incident()
+        elif choice == "8":
+            update_incident_status()
+        elif choice == "9":
+            delete_incident()
+        elif choice == "10":
+            link_suspect_to_incident()
+        elif choice == "11":
+            add_evidence()
+        elif choice in ("0", "q", "exit"):
+            print("Exiting CLI.")
+            break
+        else:
+            print("Invalid choice. Please enter a number from 0 to 11.")
+if __name__ == "__main__":
+    main_menu()
